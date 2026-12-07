@@ -117,9 +117,9 @@ func (mdb *db) ExpectedVersion() string {
 }
 
 // VerifyVersion verify schema version is up to date
-func (mdb *db) VerifyVersion() error {
+func (mdb *db) VerifyVersion(_ string) error {
 	return nil
 	// TODO(jlegrone): implement this
 	// expectedVersion := mdb.ExpectedVersion()
-	// return schema.VerifyCompatibleVersion(mdb, mdb.dbName, expectedVersion)
+	// return schema.VerifyCompatibleVersion(mdb, schemaVersionKey, expectedVersion)
 }

@@ -113,9 +113,9 @@ func (pdb *db) ExpectedVersion() string {
 }
 
 // VerifyVersion verify schema version is up to date
-func (pdb *db) VerifyVersion() error {
+func (pdb *db) VerifyVersion(schemaVersionKey string) error {
 	expectedVersion := pdb.ExpectedVersion()
-	return schema.VerifyCompatibleVersion(pdb, pdb.dbName, expectedVersion)
+	return schema.VerifyCompatibleVersion(pdb, schemaVersionKey, expectedVersion)
 }
 
 // Commit commits a previously started transaction

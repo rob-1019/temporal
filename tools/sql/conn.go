@@ -13,8 +13,9 @@ import (
 type (
 	// Connection is the connection to database
 	Connection struct {
-		dbName  string
-		adminDb sqlplugin.AdminDB
+		dbName           string
+		schemaVersionKey string
+		adminDb          sqlplugin.AdminDB
 	}
 )
 
@@ -30,8 +31,9 @@ func NewConnection(cfg *config.SQL, logger log.Logger) (*Connection, error) {
 	}
 
 	return &Connection{
-		adminDb: db,
-		dbName:  cfg.DatabaseName,
+		adminDb:          db,
+		dbName:           cfg.DatabaseName,
+		schemaVersionKey: cfg.GetSchemaVersionKey(),
 	}, nil
 }
 
@@ -42,12 +44,12 @@ func (c *Connection) CreateSchemaVersionTables() error {
 
 // ReadSchemaVersion returns the current schema version for the keyspace
 func (c *Connection) ReadSchemaVersion() (string, error) {
-	return c.adminDb.ReadSchemaVersion(c.dbName)
+	return c.adminDb.ReadSchemaVersion(c.schemaVersionKey)
 }
 
 // UpdateSchemaVersion updates the schema version for the keyspace
 func (c *Connection) UpdateSchemaVersion(newVersion string, minCompatibleVersion string) error {
-	return c.adminDb.UpdateSchemaVersion(c.dbName, newVersion, minCompatibleVersion)
+	return c.adminDb.UpdateSchemaVersion(c.schemaVersionKey, newVersion, minCompatibleVersion)
 }
 
 // WriteSchemaUpdateLog adds an entry to the schema update history table

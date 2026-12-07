@@ -134,9 +134,9 @@ func (mdb *db) ExpectedVersion() string {
 }
 
 // VerifyVersion verify schema version is up to date
-func (mdb *db) VerifyVersion() error {
+func (mdb *db) VerifyVersion(schemaVersionKey string) error {
 	expectedVersion := mdb.ExpectedVersion()
-	return schema.VerifyCompatibleVersion(mdb, mdb.dbName, expectedVersion)
+	return schema.VerifyCompatibleVersion(mdb, schemaVersionKey, expectedVersion)
 }
 
 // Helper methods to hide common error handling

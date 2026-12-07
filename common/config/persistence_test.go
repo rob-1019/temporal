@@ -106,3 +106,13 @@ func TestSQLResolvePassword_CommandTimeout(t *testing.T) {
 	require.ErrorContains(t, err, "passwordCommand")
 	require.Less(t, elapsed, 5*time.Second, "command should have been killed by timeout")
 }
+
+func TestSQLGetSchemaVersionKey_DefaultsToDatabaseName(t *testing.T) {
+	cfg := &SQL{DatabaseName: "temporal"}
+	require.Equal(t, "temporal", cfg.GetSchemaVersionKey())
+}
+
+func TestSQLGetSchemaVersionKey_Override(t *testing.T) {
+	cfg := &SQL{DatabaseName: "temporal", SchemaVersionKey: "temporal_visibility"}
+	require.Equal(t, "temporal_visibility", cfg.GetSchemaVersionKey())
+}

@@ -441,6 +441,10 @@ type (
 		PluginName string `yaml:"pluginName" validate:"nonzero"`
 		// DatabaseName is the name of SQL database to connect to
 		DatabaseName string `yaml:"databaseName" validate:"nonzero"`
+		// SchemaVersionKey is the key under which this store's schema version is recorded in the
+		// schema_version table. Defaults to DatabaseName. Set it when two stores share one database
+		// (for example the default store and the visibility store), so each tracks its own version.
+		SchemaVersionKey string `yaml:"schemaVersionKey"`
 		// ConnectAddr is the remote addr of the database
 		ConnectAddr string `yaml:"connectAddr" validate:"nonzero"`
 		// ConnectProtocol is the protocol that goes with the ConnectAddr ex - tcp, unix

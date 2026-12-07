@@ -7424,17 +7424,17 @@ func (mr *MockAdminDBMockRecorder) UpdateSchemaVersion(database, newVersion, min
 }
 
 // VerifyVersion mocks base method.
-func (m *MockAdminDB) VerifyVersion() error {
+func (m *MockAdminDB) VerifyVersion(schemaVersionKey string) error {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "VerifyVersion")
+	ret := m.ctrl.Call(m, "VerifyVersion", schemaVersionKey)
 	ret0, _ := ret[0].(error)
 	return ret0
 }
 
 // VerifyVersion indicates an expected call of VerifyVersion.
-func (mr *MockAdminDBMockRecorder) VerifyVersion() *gomock.Call {
+func (mr *MockAdminDBMockRecorder) VerifyVersion(schemaVersionKey any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "VerifyVersion", reflect.TypeOf((*MockAdminDB)(nil).VerifyVersion))
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "VerifyVersion", reflect.TypeOf((*MockAdminDB)(nil).VerifyVersion), schemaVersionKey)
 }
 
 // WriteSchemaUpdateLog mocks base method.

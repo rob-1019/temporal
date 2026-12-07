@@ -85,6 +85,11 @@ func BuildCLIOptions() *cli.App {
 			EnvVar: "SQL_DATABASE",
 		},
 		cli.StringFlag{
+			Name:   schema.CLIFlagSchemaVersionKey,
+			Usage:  "key the schema version is recorded under in schema_version; defaults to the database name. Use a distinct key per store when stores share a database",
+			EnvVar: "SQL_SCHEMA_VERSION_KEY",
+		},
+		cli.StringFlag{
 			Name:   schema.CLIFlagPluginName,
 			Value:  mysql.PluginName,
 			Usage:  "name of the sql plugin",

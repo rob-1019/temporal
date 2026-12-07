@@ -22,6 +22,10 @@ func setupSchema(cli *cli.Context, logger log.Logger) error {
 		logger.Error("Unable to read config.", tag.Error(schema.NewConfigError(err.Error())))
 		return err
 	}
+	if err := validateSetupOverwrite(cfg, cli.Bool(schema.CLIOptOverwrite)); err != nil {
+		logger.Error("Unable to setup SQL schema.", tag.Error(err))
+		return err
+	}
 	conn, err := NewConnection(cfg, logger)
 	if err != nil {
 		logger.Error("Unable to connect to SQL database.", tag.Error(err))
@@ -31,6 +35,18 @@ func setupSchema(cli *cli.Context, logger log.Logger) error {
 	if err := schema.Setup(cli, conn, logger); err != nil {
 		logger.Error("Unable to setup SQL schema.", tag.Error(err))
 		return err
+	}
+	return nil
+}
+
+// validateSetupOverwrite refuses --overwrite for a store that records its schema version under its
+// own key. Such a store shares its database with another store, and overwrite drops every table in
+// the database, including the other store's.
+func validateSetupOverwrite(cfg *config.SQL, overwrite bool) error {
+	if overwrite && cfg.GetSchemaVersionKey() != cfg.DatabaseName {
+		return schema.NewConfigError(fmt.Sprintf(
+			"--%s cannot be combined with --%s: overwrite drops every table in database %q, including other stores' tables",
+			schema.CLIOptOverwrite, schema.CLIOptSchemaVersionKey, cfg.DatabaseName))
 	}
 	return nil
 }
@@ -133,6 +149,7 @@ func parseConnectConfig(cli *cli.Context) (*config.SQL, error) {
 		}
 	}
 	cfg.DatabaseName = cli.GlobalString(schema.CLIOptDatabase)
+	cfg.SchemaVersionKey = cli.GlobalString(schema.CLIOptSchemaVersionKey)
 	cfg.PluginName = cli.GlobalString(schema.CLIOptPluginName)
 
 	if cfg.ConnectAttributes == nil {

@@ -211,6 +211,15 @@ const (
 	passwordCommandWaitDelay      = 5 * time.Second
 )
 
+// GetSchemaVersionKey returns the key this store's schema version is recorded under:
+// SchemaVersionKey when set, otherwise DatabaseName.
+func (c *SQL) GetSchemaVersionKey() string {
+	if c.SchemaVersionKey != "" {
+		return c.SchemaVersionKey
+	}
+	return c.DatabaseName
+}
+
 // ResolvePassword returns the database password, either from the static Password
 // field or by executing PasswordCommand. If neither is set, it returns an empty string.
 func (c *SQL) ResolvePassword() (string, error) {

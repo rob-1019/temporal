@@ -69,6 +69,8 @@ const (
 	CLIOptKeyspace = "keyspace"
 	// CLIOptDatabase is the cli option for database
 	CLIOptDatabase = "database"
+	// CLIOptSchemaVersionKey is the cli option for the schema version key
+	CLIOptSchemaVersionKey = "schema-version-key"
 	// CLIOptDefaultDb is the cli option used as defaultdb to connect to
 	CLIOptDefaultDb = "defaultdb"
 	// CLIOptPluginName is the cli option for plugin name
@@ -120,6 +122,8 @@ const (
 	CLIFlagKeyspace = CLIOptKeyspace + ", k"
 	// CLIFlagDatabase is the cli flag for database
 	CLIFlagDatabase = CLIOptDatabase + ", db"
+	// CLIFlagSchemaVersionKey is the cli flag for the schema version key
+	CLIFlagSchemaVersionKey = CLIOptSchemaVersionKey
 	// CLIFlagPluginName is the cli flag for plugin name
 	CLIFlagPluginName = CLIOptPluginName + ", pl"
 	// CLIFlagConnectAttributes allows arbitrary connect attributes

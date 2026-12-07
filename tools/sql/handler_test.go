@@ -117,3 +117,86 @@ func runParseConnectConfig(t *testing.T, args []string) (*config.SQL, error) {
 	require.NoError(t, app.Run(append(baseArgs, args...)))
 	return cfg, parseErr
 }
+
+func TestParseConnectConfigSchemaVersionKey(t *testing.T) {
+	t.Parallel()
+
+	testCases := []struct {
+		name        string
+		args        []string
+		expectedKey string
+	}{
+		{
+			name:        "defaults to database name",
+			args:        nil,
+			expectedKey: "temporal",
+		},
+		{
+			name:        "flag overrides",
+			args:        []string{"--schema-version-key", "temporal_visibility"},
+			expectedKey: "temporal_visibility",
+		},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			cfg, err := runParseConnectConfig(t, tc.args)
+			require.NoError(t, err)
+			require.Equal(t, tc.expectedKey, cfg.GetSchemaVersionKey())
+		})
+	}
+}
+
+//parallelize:ignore
+func TestParseConnectConfigSchemaVersionKeyFromEnv(t *testing.T) {
+	t.Setenv("SQL_SCHEMA_VERSION_KEY", "temporal_visibility")
+
+	cfg, err := runParseConnectConfig(t, nil)
+	require.NoError(t, err)
+	require.Equal(t, "temporal_visibility", cfg.SchemaVersionKey)
+}
+
+func TestValidateSetupOverwrite(t *testing.T) {
+	t.Parallel()
+
+	testCases := []struct {
+		name        string
+		cfg         config.SQL
+		overwrite   bool
+		expectedErr string
+	}{
+		{
+			name:      "overwrite with default key",
+			cfg:       config.SQL{DatabaseName: "temporal"},
+			overwrite: true,
+		},
+		{
+			name:      "overwrite with key equal to database name",
+			cfg:       config.SQL{DatabaseName: "temporal", SchemaVersionKey: "temporal"},
+			overwrite: true,
+		},
+		{
+			name:        "overwrite with separate key",
+			cfg:         config.SQL{DatabaseName: "temporal", SchemaVersionKey: "temporal_visibility"},
+			overwrite:   true,
+			expectedErr: "overwrite",
+		},
+		{
+			name: "separate key without overwrite",
+			cfg:  config.SQL{DatabaseName: "temporal", SchemaVersionKey: "temporal_visibility"},
+		},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			err := validateSetupOverwrite(&tc.cfg, tc.overwrite)
+			if tc.expectedErr == "" {
+				require.NoError(t, err)
+			} else {
+				require.ErrorContains(t, err, tc.expectedErr)
+			}
+		})
+	}
+}

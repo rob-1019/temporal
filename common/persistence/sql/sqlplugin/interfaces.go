@@ -112,7 +112,7 @@ type (
 		AdminCRUD
 		GenericDB
 		ExpectedVersion() string
-		VerifyVersion() error
+		VerifyVersion(schemaVersionKey string) error
 	}
 
 	// SchemaStatementRewriter lets SQL plugins adjust schema statements before execution.

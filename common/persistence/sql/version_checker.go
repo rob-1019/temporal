@@ -61,5 +61,5 @@ func checkCompatibleVersion(
 	}
 	defer func() { _ = db.Close() }()
 
-	return db.VerifyVersion()
+	return db.VerifyVersion(cfg.GetSchemaVersionKey())
 }
